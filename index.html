@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriela Camargo</title>
+<meta name="description" content="Casamentos, ensaios e retratos por Gabriela Camargo, fotógrafa em Goiânia desde 2016. Veja o portfólio e agende sua sessão pelo WhatsApp.">
+<link rel="canonical" href="https://gabrielacamargofoto.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Gabriela Camargo">
+<meta property="og:title" content="Gabriela Camargo">
+<meta property="og:description" content="Casamentos, ensaios e retratos em Goiânia. Fotografia desde 2016. Agende pelo WhatsApp.">
+<meta property="og:url" content="https://gabrielacamargofoto.com.br/">
+<meta property="og:image" content="https://gabrielacamargofoto.com.br/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:500 700;font-display:swap;src:url('/fonts/PlayfairDisplay-var.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url('/fonts/Inter-var.woff2') format('woff2')}
+:root{
+  --preto:#161615;--carvao:#1e1d1a;--branco:#ffffff;--papel:#f6f5f1;--gelo:#edebe5;
+  --texto:#1c1b19;--texto-suave:#55524b;--claro:#d9d5cc;--claro-suave:#a39e93;
+  --ouro:#c9a227;--ouro-escuro:#a16207;--linha-escura:rgba(201,162,39,.3);--linha-clara:rgba(161,98,7,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding-left:56px;padding-right:56px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.escuro .eyebrow{color:var(--ouro)}
+.claro-sec .eyebrow{color:var(--ouro-escuro)}
+.btn{display:inline-block;background:var(--ouro);color:var(--preto);text-decoration:none;font-weight:600;font-size:15px;padding:16px 34px;border-radius:2px}
+.btn:hover{background:#d8b23c}
+.btn-linha{display:inline-block;text-decoration:none;font-size:14.5px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px}
+section{scroll-margin-top:24px}
+
+/* topo + hero (escuros) */
+.escuro{background:var(--preto);color:var(--claro)}
+header.topo{border-bottom:1px solid var(--linha-escura)}
+.topo-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap}
+.marca{font-family:'Playfair Display',Georgia,serif;font-size:21px;letter-spacing:.02em;color:var(--branco);text-decoration:none}
+.marca span{color:var(--ouro)}
+.topo nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-size:14px}
+.topo nav a{text-decoration:none;color:var(--claro)}
+.topo nav a:hover{color:var(--branco)}
+.topo nav a.zap{color:var(--ouro);font-weight:600;border-bottom:1px solid var(--linha-escura);padding-bottom:2px}
+.hero{display:grid;grid-template-columns:1.15fr 430px;gap:64px;align-items:center;padding-top:84px;padding-bottom:96px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(46px,6.4vw,84px);line-height:1.04;margin:22px 0 24px;color:var(--branco);text-wrap:balance}
+.hero p{max-width:50ch;margin:0 0 40px;font-size:17px;color:var(--claro)}
+.hero-cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.hero-cta .btn-linha{color:var(--claro)}
+.hero-fig{margin:0;position:relative}
+.hero-fig img{width:100%;border-radius:2px}
+.hero-fig::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--linha-escura);border-radius:2px;pointer-events:none}
+
+/* portfolio (claro) */
+.claro-sec{background:var(--papel)}
+.sec-head{padding-top:88px;margin-bottom:44px}
+.sec-head h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:14px 0 12px;color:var(--texto)}
+.sec-head h2::after{content:"";display:block;width:56px;height:2px;background:var(--ouro-escuro);margin-top:20px}
+.escuro .sec-head h2::after{background:var(--ouro)}
+.sec-head p{margin:0;color:var(--texto-suave);max-width:60ch}
+.galeria{columns:3;column-gap:20px;padding-bottom:96px}
+.gitem{display:block;break-inside:avoid;margin:0 0 20px;position:relative;text-decoration:none}
+.gitem img{width:100%;border-radius:2px}
+.gitem figcaption{position:absolute;left:0;bottom:0;right:0;padding:34px 14px 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(10,10,10,.55));border-radius:0 0 2px 2px;opacity:0;transition:opacity .2s}
+.gitem:hover figcaption,.gitem:focus-visible figcaption{opacity:1}
+.gitem:hover img{outline:1px solid var(--ouro-escuro);outline-offset:-1px}
+
+/* precos (escuro) */
+.precos{border-top:1px solid var(--linha-escura)}
+.precos .sec-head h2{color:var(--branco)}
+.precos .sec-head p{color:var(--claro-suave)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--carvao);border:1px solid var(--linha-escura);border-radius:2px;padding:38px 36px;display:flex;flex-direction:column}
+.card h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:24px;margin:0 0 4px;color:var(--branco)}
+.preco{font-family:'Playfair Display',Georgia,serif;font-size:38px;color:var(--ouro);margin:10px 0 22px}
+.preco small{font-family:'Inter',sans-serif;font-size:13px;color:var(--claro-suave)}
+.card ul{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--claro)}
+.card li{display:flex;gap:12px}
+.card li::before{content:"·";color:var(--ouro);font-weight:700}
+.card .btn-linha{color:var(--ouro);align-self:flex-start;margin-top:auto}
+.casamento-grid{display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center;padding-bottom:96px}
+.casamento-texto p{margin:0 0 18px;max-width:54ch;color:var(--claro)}
+.casamento-texto .btn{margin-top:16px}
+.casamento-fig{margin:0}
+.casamento-fig img{width:100%;border-radius:2px}
+
+/* sobre (claro) */
+.sobre{display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center;padding-top:96px;padding-bottom:96px}
+.sobre-fig{margin:0;position:relative}
+.sobre-fig img{width:100%;border-radius:2px}
+.sobre-fig::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid rgba(161,98,7,.35);border-radius:2px;pointer-events:none}
+.sobre h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(30px,3.6vw,44px);margin:14px 0 18px;color:var(--texto)}
+.sobre h2::after{content:"";display:block;width:56px;height:2px;background:var(--ouro-escuro);margin-top:20px}
+.sobre p{margin:0 0 16px;color:var(--texto-suave);max-width:58ch}
+
+/* instagram (gelo) */
+.insta{background:var(--gelo);border-top:1px solid var(--linha-clara)}
+.insta-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-top:80px;margin-bottom:36px}
+.insta-head h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(26px,3.2vw,38px);margin:12px 0 0;color:var(--texto)}
+.insta-head h2 a{text-decoration:none}
+.insta-head h2 a:hover{color:var(--ouro-escuro)}
+.tira{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-bottom:80px}
+.tira img{width:100%;height:auto;border-radius:2px}
+
+/* cta final (escuro) */
+.fim .sec-head{padding-top:96px}
+.fim h2{color:var(--branco)}
+.fim p{color:var(--claro)}
+.fim-cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap;padding-bottom:104px}
+.fim-cta .btn-linha{color:var(--claro)}
+
+/* rodape */
+footer{background:var(--preto);border-top:1px solid var(--linha-escura);color:var(--claro-suave)}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px;font-size:13px}
+.foot a{color:var(--claro-suave)}
+.foot a:hover{color:var(--ouro)}
+
+/* botao flutuante de whatsapp */
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--ouro);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.fab svg{width:28px;height:28px;fill:var(--preto)}
+.fab:hover{background:#d8b23c}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,8,8,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 40px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(1000px,100%);max-height:82vh;width:auto;height:auto;border-radius:2px}
+.lb-cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:var(--claro)}
+.lb button{position:absolute;background:none;border:1px solid var(--linha-escura);border-radius:2px;color:var(--claro);font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.08em;padding:10px 16px;cursor:pointer}
+.lb button:hover{color:#fff;border-color:var(--ouro)}
+.lb-fechar{top:14px;right:16px}
+.lb-ant{left:16px;top:50%;transform:translateY(-50%)}
+.lb-prox{right:16px;top:50%;transform:translateY(-50%)}
+
+@media (max-width:900px){
+  .wrap{padding-left:22px;padding-right:22px}
+  .hero{grid-template-columns:1fr;gap:52px;padding-top:52px;padding-bottom:72px}
+  .hero-fig{max-width:430px}
+  .galeria{columns:2;column-gap:14px}
+  .gitem{margin-bottom:14px}
+  .cards{grid-template-columns:1fr}
+  .casamento-grid{grid-template-columns:1fr;gap:40px}
+  .sobre{grid-template-columns:1fr;gap:44px;padding-top:72px;padding-bottom:72px}
+  .sobre-fig{max-width:400px}
+  .sec-head{padding-top:64px}
+  .lb-ant{left:8px;top:auto;bottom:48px;transform:none}
+  .lb-prox{right:8px;top:auto;bottom:48px;transform:none}
+  .lb-cap{bottom:96px}
+  .tira{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tira img{width:170px;height:170px;flex:0 0 auto;object-fit:cover;scroll-snap-align:start}
+}
+@media (max-width:560px){
+  .topo-in{justify-content:center;text-align:center}
+  .topo nav{gap:16px;justify-content:center;font-size:13px}
+  .galeria{columns:1}
+  .tira img{width:160px;height:160px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="escuro">
+  <header class="topo">
+    <div class="wrap topo-in">
+      <a class="marca" href="#inicio">Gabriela <span>Camargo</span></a>
+      <nav aria-label="Seções da página">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#ensaios">Ensaios</a>
+        <a href="#casamento">Casamento</a>
+        <a href="#sobre">Sobre</a>
+        <a class="zap" href="https://wa.me/556281321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20sess%C3%A3o%20com%20a%20Gabriela." target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+  <section class="wrap hero">
+    <div>
+      <h1>Gabriela Camargo</h1>
+      <p>Fotografia de casamentos, ensaios e retratos, desde 2016. O portfólio está logo abaixo: veja com calma e chame no WhatsApp para conversar sobre o seu momento.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://wa.me/556281321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20sess%C3%A3o%20com%20a%20Gabriela." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <a class="btn-linha" href="#portfolio">Ver portfólio</a>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <img src="/img/gabriela-hero.webp" alt="Gabriela Camargo segurando a câmera, retrato em preto e branco" width="1400" height="2100" fetchpriority="high">
+    </figure>
+  </section>
+</div>
+
+<section id="portfolio" class="claro-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Portfólio</p>
+      <h2>A foto conta. O resto acompanha.</h2>
+      <p>Uma seleção de trabalhos recentes: casamentos, pré-wedding, gestantes, formaturas e ensaios. Toque em qualquer foto para ampliar.</p>
+    </div>
+    <div class="galeria" id="galeria">
+      <a class="gitem" href="/img/making-of-1.webp"><figure style="margin:0"><img src="/img/making-of-1.webp" alt="Noiva de vestido de renda observando os detalhes do próprio vestido no making of" width="1000" height="1500" loading="lazy" decoding="async"><figcaption>Making of</figcaption></figure></a>
+      <a class="gitem" href="/img/casamento-jardim.webp"><figure style="margin:0"><img src="/img/casamento-jardim.webp" alt="Noivos se beijando no jardim iluminado após a cerimônia" width="1000" height="1778" loading="lazy" decoding="async"><figcaption>Casamento</figcaption></figure></a>
+      <a class="gitem" href="/img/festa-2.webp"><figure style="margin:0"><img src="/img/festa-2.webp" alt="Noivos dançando abraçados na festa, foto em preto e branco" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Festa</figcaption></figure></a>
+      <a class="gitem" href="/img/gestante-1.webp"><figure style="margin:0"><img src="/img/gestante-1.webp" alt="Gestante segurando um buquê de flores sobre a barriga" width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Gestante</figcaption></figure></a>
+      <a class="gitem" href="/img/pre-wedding-1.webp"><figure style="margin:0"><img src="/img/pre-wedding-1.webp" alt="Casal abraçado em rua de casario histórico no ensaio pré-wedding" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Pré-wedding</figcaption></figure></a>
+      <a class="gitem" href="/img/formatura-1.webp"><figure style="margin:0"><img src="/img/formatura-1.webp" alt="Formanda de medicina posando com estetoscópio em fundo azul" width="1000" height="1500" loading="lazy" decoding="async"><figcaption>Formatura</figcaption></figure></a>
+      <a class="gitem" href="/img/casamento-altar.webp"><figure style="margin:0"><img src="/img/casamento-altar.webp" alt="Noivos de mãos dadas no altar da igreja" width="1000" height="750" loading="lazy" decoding="async"><figcaption>Casamento</figcaption></figure></a>
+      <a class="gitem" href="/img/piscina-1.webp"><figure style="margin:0"><img src="/img/piscina-1.webp" alt="Mulher de vestido branco à beira da piscina em ensaio noturno" width="1000" height="1778" loading="lazy" decoding="async"><figcaption>Ensaio</figcaption></figure></a>
+      <a class="gitem" href="/img/retrato-vermelho.webp"><figure style="margin:0"><img src="/img/retrato-vermelho.webp" alt="Mulher de vestido vermelho longo em salão à meia-luz" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Retrato</figcaption></figure></a>
+      <a class="gitem" href="/img/festa-3.webp"><figure style="margin:0"><img src="/img/festa-3.webp" alt="Casal sorrindo e mostrando as alianças na recepção" width="1000" height="1294" loading="lazy" decoding="async"><figcaption>Festa</figcaption></figure></a>
+      <a class="gitem" href="/img/making-of-2.webp"><figure style="margin:0"><img src="/img/making-of-2.webp" alt="Noiva sorrindo com vestido de renda e véu antes da cerimônia" width="1000" height="1501" loading="lazy" decoding="async"><figcaption>Making of</figcaption></figure></a>
+      <a class="gitem" href="/img/golden-1.webp"><figure style="margin:0"><img src="/img/golden-1.webp" alt="Mulher sorrindo ao ar livre na luz dourada do fim de tarde" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Ensaio</figcaption></figure></a>
+      <a class="gitem" href="/img/noivo-detalhes.webp"><figure style="margin:0"><img src="/img/noivo-detalhes.webp" alt="Sapatos e relógio do noivo organizados antes da cerimônia" width="1000" height="750" loading="lazy" decoding="async"><figcaption>Casamento</figcaption></figure></a>
+      <a class="gitem" href="/img/pre-wedding-3.webp"><figure style="margin:0"><img src="/img/pre-wedding-3.webp" alt="Mulher de vestido branco longo caminhando por rua de pedra" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Pré-wedding</figcaption></figure></a>
+      <a class="gitem" href="/img/gestante-2.webp"><figure style="margin:0"><img src="/img/gestante-2.webp" alt="Gestante de perfil segurando flores, ensaio em estúdio" width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Gestante</figcaption></figure></a>
+      <a class="gitem" href="/img/casamento-beijo.webp"><figure style="margin:0"><img src="/img/casamento-beijo.webp" alt="Beijo dos noivos com o buquê de flores brancas em primeiro plano" width="1000" height="833" loading="lazy" decoding="async"><figcaption>Casamento</figcaption></figure></a>
+      <a class="gitem" href="/img/formatura-2.webp"><figure style="margin:0"><img src="/img/formatura-2.webp" alt="Formanda sorrindo com jaleco e estetoscópio no ensaio de formatura" width="1000" height="1500" loading="lazy" decoding="async"><figcaption>Formatura</figcaption></figure></a>
+      <a class="gitem" href="/img/retrato-moda.webp"><figure style="margin:0"><img src="/img/retrato-moda.webp" alt="Retrato editorial de mulher de camisa branca em interior sofisticado" width="1000" height="1400" loading="lazy" decoding="async"><figcaption>Retrato</figcaption></figure></a>
+      <a class="gitem" href="/img/festa-1.webp"><figure style="margin:0"><img src="/img/festa-1.webp" alt="Noivo beijando a noiva na testa durante a festa, em preto e branco" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Festa</figcaption></figure></a>
+      <a class="gitem" href="/img/piscina-2.webp"><figure style="margin:0"><img src="/img/piscina-2.webp" alt="Mulher de vestido branco de costas à beira da piscina iluminada" width="1000" height="1777" loading="lazy" decoding="async"><figcaption>Ensaio</figcaption></figure></a>
+      <a class="gitem" href="/img/infantil-1.webp"><figure style="margin:0"><img src="/img/infantil-1.webp" alt="Bebê de touca branca engatinhando em ensaio infantil" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Infantil</figcaption></figure></a>
+      <a class="gitem" href="/img/pre-wedding-2.webp"><figure style="margin:0"><img src="/img/pre-wedding-2.webp" alt="Casal de branco em momento próximo durante o pré-wedding" width="1000" height="753" loading="lazy" decoding="async"><figcaption>Pré-wedding</figcaption></figure></a>
+      <a class="gitem" href="/img/retrato-glam.webp"><figure style="margin:0"><img src="/img/retrato-glam.webp" alt="Retrato de mulher de vestido vermelho com maquiagem de festa" width="1000" height="1329" loading="lazy" decoding="async"><figcaption>Retrato</figcaption></figure></a>
+      <a class="gitem" href="/img/noivo-pb.webp"><figure style="margin:0"><img src="/img/noivo-pb.webp" alt="Retrato do noivo sorrindo, em preto e branco" width="1000" height="1778" loading="lazy" decoding="async"><figcaption>Casamento</figcaption></figure></a>
+      <a class="gitem" href="/img/retrato-estudio.webp"><figure style="margin:0"><img src="/img/retrato-estudio.webp" alt="Retrato editorial de mulher de blusa vermelha entre arcos e vasos de barro" width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Retrato</figcaption></figure></a>
+    </div>
+  </div>
+</section>
+
+<div class="escuro precos">
+  <section id="ensaios" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Ensaios</p>
+      <h2>Dois formatos, o mesmo cuidado.</h2>
+      <p>Os dois incluem tratamento de todas as fotos escolhidas e entrega por link online em alta resolução.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Ensaio Clássico</h3>
+        <p class="preco">R$ 650</p>
+        <ul>
+          <li>35 fotos tratadas</li>
+          <li>Sessão de até 1h30</li>
+          <li>2 trocas de roupa</li>
+          <li>Entrega por link online, em alta resolução</li>
+        </ul>
+        <a class="btn-linha" href="https://wa.me/556281321992?text=Ol%C3%A1!%20Quero%20agendar%20o%20Ensaio%20Cl%C3%A1ssico." target="_blank" rel="noopener">Agendar Ensaio Clássico</a>
+      </div>
+      <div class="card">
+        <h3>Ensaio Ampliado</h3>
+        <p class="preco">R$ 850</p>
+        <ul>
+          <li>50 fotos tratadas</li>
+          <li>Sessão de até 2 horas</li>
+          <li>4 trocas de roupa</li>
+          <li>Entrega por link online, em alta resolução</li>
+        </ul>
+        <a class="btn-linha" href="https://wa.me/556281321992?text=Ol%C3%A1!%20Quero%20agendar%20o%20Ensaio%20Ampliado." target="_blank" rel="noopener">Agendar Ensaio Ampliado</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="casamento" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Casamento e eventos</p>
+      <h2>O dia inteiro, do making of à festa.</h2>
+    </div>
+    <div class="casamento-grid">
+      <div class="casamento-texto">
+        <p>Cada casamento tem um formato próprio: horas de cobertura, número de fotógrafos, ensaio pré-wedding, forma de entrega. Por isso o valor sai sob medida para o seu dia.</p>
+        <p>O mesmo vale para formatura, aniversário, batizado e outras coberturas. Conte o que você está planejando e receba um orçamento pensado para o seu evento.</p>
+        <a class="btn" href="https://wa.me/556281321992?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20casamento%20ou%20outro%20evento." target="_blank" rel="noopener">Solicitar orçamento</a>
+      </div>
+      <figure class="casamento-fig">
+        <img src="/img/casamento-cerimonia.webp" alt="Cerimônia de casamento na igreja, com os noivos de mãos dadas diante dos convidados" width="1200" height="900" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+</div>
+
+<section id="sobre" class="claro-sec">
+  <div class="wrap sobre">
+    <figure class="sobre-fig">
+      <img src="/img/gabriela-sobre.webp" alt="Gabriela Camargo de blazer cinza, retrato em escadaria" width="900" height="1350" loading="lazy" decoding="async">
+    </figure>
+    <div>
+      <p class="eyebrow">Sobre</p>
+      <h2>Quem fotografa</h2>
+      <p>Gabriela Camargo é fotógrafa em Goiânia GO e fotografa desde 2016: a fotografia sempre foi uma paixão, e virou profissão.</p>
+      <p>De lá pra cá vieram casamentos, ensaios de gestante, formaturas e retratos, os trabalhos que você viu aqui em cima. Cada sessão é combinada com calma antes, para que no dia você só precise estar presente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="insta" aria-label="Instagram de Gabriela Camargo">
+  <div class="wrap">
+    <div class="insta-head">
+      <div>
+        <p class="eyebrow">Instagram</p>
+        <h2><a href="https://www.instagram.com/studiocamargophotos/" target="_blank" rel="noopener">@studiocamargophotos</a></h2>
+      </div>
+      <a class="btn-linha" style="color:var(--ouro-escuro)" href="https://www.instagram.com/studiocamargophotos/" target="_blank" rel="noopener">Ver mais no Instagram</a>
+    </div>
+    <div class="tira">
+      <img src="/img/insta-jardim.webp" alt="Mulher de vestido branco em jardim, com casarão ao fundo" width="600" height="600" loading="lazy" decoding="async">
+      <img src="/img/insta-joias.webp" alt="Retrato de mulher de camisa branca com colares e anéis dourados" width="600" height="600" loading="lazy" decoding="async">
+      <img src="/img/insta-batom.webp" alt="Mulher de blusa branca com babados passando batom em ensaio de estúdio" width="600" height="600" loading="lazy" decoding="async">
+      <img src="/img/insta-preto.webp" alt="Retrato de mulher de blusa preta de gola alta em fundo bege" width="600" height="600" loading="lazy" decoding="async">
+      <img src="/img/insta-verde.webp" alt="Mulher de blusa verde clara sorrindo em estúdio de fundo claro" width="600" height="600" loading="lazy" decoding="async">
+      <img src="/img/insta-natal.webp" alt="Mulher de vestido dourado brilhante diante de árvore de Natal decorada" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<div class="escuro fim">
+  <section id="contato" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Contato</p>
+      <h2>Vamos fotografar?</h2>
+      <p>Chame no WhatsApp, conte o que você está planejando e a Gabriela responde com datas e valores.</p>
+    </div>
+    <div class="fim-cta">
+      <a class="btn" href="https://wa.me/556281321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20sess%C3%A3o%20com%20a%20Gabriela." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn-linha" href="https://www.instagram.com/studiocamargophotos/" target="_blank" rel="noopener">@studiocamargophotos</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Gabriela Camargo · Goiânia GO</span>
+    <a href="https://somoskyber.com.br" target="_blank" rel="noopener">Desenvolvido por Kyber Tech</a>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/556281321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20sess%C3%A3o%20com%20a%20Gabriela." target="_blank" rel="noopener" aria-label="Conversar com a Gabriela no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <img id="lb-img" src="" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+  <button type="button" class="lb-fechar" id="lb-fechar">Fechar ✕</button>
+  <button type="button" class="lb-ant" id="lb-ant" aria-label="Foto anterior">←</button>
+  <button type="button" class="lb-prox" id="lb-prox" aria-label="Próxima foto">→</button>
+</div>
+
+<script>
+(function(){
+  var itens=Array.prototype.slice.call(document.querySelectorAll('#galeria .gitem'));
+  if(!itens.length)return;
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),
+      btnF=document.getElementById('lb-fechar'),btnA=document.getElementById('lb-ant'),btnP=document.getElementById('lb-prox'),
+      atual=0,origem=null;
+  function mostra(i){
+    atual=(i+itens.length)%itens.length;
+    var t=itens[atual].querySelector('img');
+    img.src=itens[atual].getAttribute('href');
+    img.alt=t.alt;
+    cap.textContent=t.alt;
+  }
+  function abre(i,el){
+    origem=el;mostra(i);
+    lb.hidden=false;document.documentElement.style.overflow='hidden';
+    btnF.focus();
+  }
+  function fecha(){
+    lb.hidden=true;img.src='';document.documentElement.style.overflow='';
+    if(origem)origem.focus();
+  }
+  itens.forEach(function(el,i){
+    el.addEventListener('click',function(e){e.preventDefault();abre(i,el);});
+  });
+  btnF.addEventListener('click',fecha);
+  btnA.addEventListener('click',function(){mostra(atual-1);});
+  btnP.addEventListener('click',function(){mostra(atual+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)fecha();});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')fecha();
+    else if(e.key==='ArrowLeft')mostra(atual-1);
+    else if(e.key==='ArrowRight')mostra(atual+1);
+    else if(e.key==='Tab'){
+      var foco=[btnF,btnA,btnP],i=foco.indexOf(document.activeElement);
+      if(e.shiftKey&&(i<=0)){e.preventDefault();foco[foco.length-1].focus();}
+      else if(!e.shiftKey&&i===foco.length-1){e.preventDefault();foco[0].focus();}
+      else if(i===-1){e.preventDefault();foco[0].focus();}
+    }
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Gabriela Camargo",
+  "description": "Fotografia de casamentos, ensaios e retratos em Goiânia GO, desde 2016.",
+  "url": "https://gabrielacamargofoto.com.br/",
+  "image": "https://gabrielacamargofoto.com.br/img/og.jpg",
+  "telephone": "+556281321992",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Goiânia",
+    "addressRegion": "GO",
+    "addressCountry": "BR"
+  },
+  "areaServed": "Goiânia",
+  "sameAs": ["https://www.instagram.com/studiocamargophotos/"]
+}
+</script>
+</body>
+</html>

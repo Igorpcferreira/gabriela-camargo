@@ -1,0 +1,9 @@
+# vercel
+.vercel
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode
