@@ -10,6 +10,7 @@ HTML e CSS estáticos, sem build e sem dependências. O CSS fica inline no `<hea
 
 ```
 index.html      # a página inteira (head, CSS, conteúdo, lightbox e JSON-LD)
+links.html      # página da bio do Instagram (/links), noindex
 img/            # fotos em .webp, mais favicon, apple-touch-icon e a capa og.jpg
 fonts/          # Playfair Display e Inter, self-hospedadas em .woff2
 robots.txt      # libera tudo e aponta o sitemap
