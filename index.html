@@ -18,157 +18,289 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/PlayfairDisplay-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/gabriela-hero.webp" as="image">
 <style>
 @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/PlayfairDisplay-var.woff2') format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:300 600;font-display:swap;src:url('/fonts/Inter-var.woff2') format('woff2')}
 :root{
-  --fundo:#f7f4ef;--papel:#fffdf9;--areia:#efeae2;
-  --tinta:#23211e;--suave:#6b655c;
-  --linha:#e3ddd3;--argila:#9c7f69;--argila-escura:#7d6352;
+  --fundo:#f7f4ef;--papel:#fffdf9;--areia:#eee8df;--areia-2:#e6ded2;
+  --tinta:#23211e;--suave:#6b655c;--linha:#e2dbd0;--argila:#a38570;--argila-escura:#7d6352;
   --serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1)
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* grão de papel, bem leve */
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
-:is(a,button):focus-visible{outline:1.5px solid var(--tinta);outline-offset:4px}
+:is(a,button,summary):focus-visible{outline:1.5px solid var(--tinta);outline-offset:4px}
 ::selection{background:var(--tinta);color:var(--fundo)}
 h1,h2,h3,p{margin:0}
-.wrap{max-width:1160px;margin:0 auto;padding:0 48px}
-.rotulo{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--argila-escura)}
-.titulo{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--fundo);font-size:14px;font-weight:500;letter-spacing:.04em;padding:16px 28px;border-radius:999px;transition:background .25s var(--ease)}
-.btn:hover{background:#000}
-.link{font-size:14px;font-weight:500;letter-spacing:.04em;border-bottom:1px solid var(--linha);padding-bottom:3px;transition:border-color .25s var(--ease)}
-.link:hover{border-color:var(--tinta)}
-section{scroll-margin-top:84px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+.rotulo{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:var(--argila-escura)}
+.titulo{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+.titulo .tom{color:var(--argila)}
+section{scroll-margin-top:80px}
+
+/* botões */
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;background:var(--tinta);color:var(--fundo);font-size:14px;font-weight:500;letter-spacing:.03em;padding:8px 8px 8px 26px;border-radius:999px;overflow:hidden;isolation:isolate;transition:color .45s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--argila-escura);transform:translateY(101%);border-radius:inherit;transition:transform .5s var(--ease)}
+.btn:hover::before{transform:none}
+.btn .bola{width:38px;height:38px;border-radius:50%;background:var(--fundo);color:var(--tinta);display:grid;place-items:center;flex:none;transition:transform .45s var(--ease)}
+.btn:hover .bola{transform:rotate(-45deg)}
+.btn .bola svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.claro{background:var(--fundo);color:var(--tinta)}
+.btn.claro .bola{background:var(--tinta);color:var(--fundo)}
+.btn.claro::before{background:#fff}
+.link{position:relative;font-size:14px;font-weight:500;letter-spacing:.03em;padding-bottom:4px}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.35;transition:opacity .35s}
+.link:hover::after{opacity:1}
 
 /* topo */
-.topo{position:sticky;top:0;z-index:30;background:rgba(247,244,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
-.topo.rolou{border-color:var(--linha)}
-.topo-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
-.marca{display:flex;flex-direction:column;line-height:1.1}
-.marca b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.01em}
-.marca small{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--suave);margin-top:5px}
-.topo nav{display:flex;align-items:center;gap:30px;font-size:13.5px}
-.topo nav a{color:var(--suave);transition:color .2s}
-.topo nav a:hover{color:var(--tinta)}
-.topo nav a.zap{color:var(--tinta);border:1px solid var(--tinta);border-radius:999px;padding:8px 18px;font-weight:500}
-.topo nav a.zap:hover{background:var(--tinta);color:var(--fundo)}
+.topo{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s,transform .45s var(--ease)}
+.topo.rolou{background:rgba(247,244,239,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
+.topo.some{transform:translateY(-100%)}
+.topo-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px;transition:height .35s var(--ease)}
+.topo.rolou .topo-in{height:68px}
+.marca{display:flex;align-items:center;gap:12px;line-height:1}
+.monograma{width:38px;height:38px;border:1px solid var(--tinta);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:15px;letter-spacing:-.02em}
+.marca-txt{display:flex;flex-direction:column}
+.marca b{font-family:var(--serif);font-weight:400;font-size:19px}
+.marca small{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--suave);margin-top:5px}
+.topo nav{display:flex;align-items:center;gap:32px;font-size:13.5px}
+.topo nav a:not(.zap){color:var(--suave);position:relative;transition:color .2s}
+.topo nav a:not(.zap)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--tinta);transform:scaleX(0);transition:transform .35s var(--ease)}
+.topo nav a:not(.zap):hover{color:var(--tinta)}
+.topo nav a:not(.zap):hover::after,.topo nav a.ativo::after{transform:scaleX(1)}
+.topo nav a.ativo{color:var(--tinta)}
+.topo nav a.zap{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:var(--fundo);border-radius:999px;padding:10px 18px;font-weight:500}
+.topo nav a.zap svg{width:15px;height:15px;fill:currentColor}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding-top:64px;padding-bottom:110px}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 28px}
-.hero h1 em{font-style:normal;color:var(--argila)}
-.hero p{max-width:42ch;color:var(--suave);font-size:17px;margin-bottom:40px}
-.acoes{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.hero-fig{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--areia)}
-.hero-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.hero-fig figcaption{position:absolute;left:18px;bottom:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero{position:relative;padding-top:132px;padding-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+.hero-txt{padding-bottom:56px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,8.4vw,124px);line-height:.94;letter-spacing:-.035em;margin:26px 0 34px}
+.hero h1 span{display:block}
+.hero h1 .recuo{padding-left:.9em;color:var(--argila)}
+.hero-txt p{max-width:40ch;color:var(--suave);font-size:17px;margin-bottom:40px}
+.acoes{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.hero-fig{position:relative;margin:0;justify-self:end;width:100%;max-width:500px}
+.arco{aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 4px 4px;background:var(--areia)}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.06);animation:respira 1.8s var(--ease) both}
+@keyframes respira{from{transform:scale(1.14);opacity:0}to{transform:scale(1.06);opacity:1}}
+.hero-fig::before{content:"";position:absolute;inset:0;border:1px solid var(--linha);border-radius:999px 999px 4px 4px;z-index:-1;transform:translate(16px,-16px)}
+.selo{position:absolute;left:-58px;bottom:70px;width:132px;height:132px;border-radius:50%;background:var(--fundo);display:grid;place-items:center;box-shadow:0 14px 40px rgba(35,33,30,.1)}
+.selo svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 26s linear infinite}
+.selo text{font-family:var(--sans);font-size:9.6px;letter-spacing:.32em;text-transform:uppercase;fill:var(--tinta)}
+.selo b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}
+@keyframes gira{to{transform:rotate(360deg)}}
+.rolar{display:flex;align-items:center;gap:14px;margin-top:8px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave)}
+.rolar i{position:relative;width:1px;height:46px;background:var(--linha);overflow:hidden}
+.rolar i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--tinta);animation:desce 2.2s var(--ease) infinite}
+@keyframes desce{to{top:100%}}
+
+/* faixa de categorias */
+.faixa{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);overflow:hidden;padding:22px 0;margin-top:40px}
+.faixa-trilho{display:flex;width:max-content;animation:corre 38s linear infinite}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
+.faixa-trilho span{display:flex;align-items:center;gap:38px;padding-right:38px;font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);white-space:nowrap;color:var(--tinta)}
+.faixa-trilho span::after{content:"";width:7px;height:7px;background:var(--argila);transform:rotate(45deg)}
+@keyframes corre{to{transform:translateX(-50%)}}
 
 /* trabalhos */
-.trabalhos{background:var(--papel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-top:100px;margin-bottom:48px}
-.cab .titulo{margin-top:16px}
-.cab p.apoio{max-width:38ch;color:var(--suave);font-size:15px}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:100px}
-.foto{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--areia)}
-.foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.foto:hover img{transform:scale(1.03)}
-.foto span{position:absolute;left:14px;bottom:12px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s var(--ease);text-shadow:0 1px 8px rgba(0,0,0,.4)}
-.foto:hover span,.foto:focus-visible span{opacity:1;transform:none}
+.trabalhos{padding-top:120px;padding-bottom:120px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.cab .titulo{margin-top:20px}
+.cab p.apoio{max-width:36ch;color:var(--suave);font-size:15px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:280px;gap:16px;grid-template-areas:"a a b c" "a a d d" "e f g g"}
+.foto{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--areia)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.foto:hover img{transform:scale(1.045)}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,18,16,.42));opacity:0;transition:opacity .5s}
+.foto:hover::after,.foto:focus-visible::after{opacity:1}
+.foto .tag{position:absolute;z-index:2;left:16px;bottom:14px;color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s var(--ease)}
+.foto .mais{position:absolute;z-index:2;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:rgba(247,244,239,.92);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .4s,transform .45s var(--ease)}
+.foto .mais svg{width:14px;height:14px;stroke:var(--tinta);stroke-width:1.8;fill:none;stroke-linecap:round}
+.foto:hover .tag,.foto:focus-visible .tag,.foto:hover .mais,.foto:focus-visible .mais{opacity:1;transform:none}
+.ga{grid-area:a}.gb{grid-area:b}.gc{grid-area:c}.gd{grid-area:d}.ge{grid-area:e}.gf{grid-area:f}
+.insta{grid-area:g;border-radius:6px;background:var(--tinta);color:var(--fundo);padding:34px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:background .4s}
+.insta:hover{background:#000}
+.insta .rotulo{color:#c9b6a6}
+.insta b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,34px);line-height:1.15;max-width:16ch}
+.insta-pe{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#cfc8bd}
+.insta-pe .bola{width:44px;height:44px;border-radius:50%;border:1px solid #57524b;display:grid;place-items:center;transition:transform .45s var(--ease),background .3s}
+.insta-pe .bola svg{width:16px;height:16px;stroke:var(--fundo);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.insta:hover .insta-pe .bola{transform:rotate(-45deg);background:#2f2c28}
 
-/* o que fotografa */
-.servicos{display:grid;grid-template-columns:5fr 7fr;gap:80px;padding-top:110px;padding-bottom:110px}
-.servicos .titulo{margin:16px 0 22px}
-.servicos .lado p{color:var(--suave);max-width:36ch;margin-bottom:32px}
+/* o que fotografo */
+.servicos{background:var(--papel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.servicos .wrap{display:grid;grid-template-columns:4fr 7fr;gap:80px;padding-top:120px;padding-bottom:120px}
+.servicos .lado{position:sticky;top:120px;align-self:start}
+.servicos .titulo{margin:20px 0 22px}
+.servicos .lado p{color:var(--suave);max-width:34ch;margin-bottom:34px}
 .lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
-.lista li{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--linha)}
-.lista h3{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.005em}
-.lista p{color:var(--suave);font-size:14.5px;text-align:right}
+.item{position:relative;display:grid;grid-template-columns:56px 1fr auto 44px;align-items:center;gap:18px;padding:28px 6px;border-bottom:1px solid var(--linha);transition:padding .45s var(--ease)}
+.item::before{content:"";position:absolute;inset:0;background:var(--fundo);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);z-index:0}
+.item>*{position:relative;z-index:1}
+.item:hover{padding-left:18px;padding-right:18px}
+.item:hover::before{transform:none;transform-origin:top}
+.item .n{font-family:var(--serif);font-size:14px;color:var(--argila-escura)}
+.item h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.01em;line-height:1.2}
+.item p{color:var(--suave);font-size:14px;text-align:right}
+.item .seta{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;transition:background .35s,border-color .35s,transform .45s var(--ease)}
+.item .seta svg{width:15px;height:15px;fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.item:hover .seta{background:var(--tinta);border-color:var(--tinta);transform:rotate(-45deg)}
+.item:hover .seta svg{stroke:var(--fundo)}
+.espia{position:fixed;left:0;top:0;z-index:45;width:220px;aspect-ratio:4/5;border-radius:6px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s;box-shadow:0 24px 60px rgba(35,33,30,.22)}
+.espia.vis{opacity:1}
+.espia img{width:100%;height:100%;object-fit:cover}
+
+/* frase */
+.frase{padding-top:130px;padding-bottom:130px;text-align:center}
+.frase .aspas{font-family:var(--serif);font-size:90px;line-height:.5;color:var(--argila);display:block;height:40px}
+.frase blockquote{margin:18px auto 30px;max-width:22ch;font-family:var(--serif);font-size:clamp(30px,3.8vw,50px);line-height:1.2;letter-spacing:-.015em}
+.frase cite{font-style:normal;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--suave)}
 
 /* como funciona */
-.como{background:var(--areia)}
-.como .cab{padding-top:100px}
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;padding-bottom:110px;counter-reset:p}
-.passo{border-top:1px solid #d6cfc3;padding-top:28px}
-.passo::before{counter-increment:p;content:"0" counter(p);display:block;font-family:var(--serif);font-size:15px;color:var(--argila-escura);margin-bottom:22px}
-.passo h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:12px}
-.passo p{color:var(--suave);font-size:15px;max-width:34ch}
+.como{background:var(--areia);padding-top:120px;padding-bottom:120px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.passo{background:var(--fundo);border-radius:8px;padding:40px 36px 44px;transition:transform .5s var(--ease),box-shadow .5s}
+.passo:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(35,33,30,.08)}
+.passo-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:60px}
+.passo .num{font-family:var(--serif);font-size:56px;line-height:1;color:var(--areia-2);letter-spacing:-.03em}
+.passo .ic{width:52px;height:52px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;color:var(--argila-escura)}
+.passo .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.passo h3{font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:12px}
+.passo p{color:var(--suave);font-size:15px}
 
 /* sobre */
-.sobre{display:grid;grid-template-columns:5fr 6fr;gap:88px;align-items:center;padding-top:110px;padding-bottom:110px}
-.sobre-fig{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--areia)}
-.sobre-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1)}
-.sobre .titulo{margin:16px 0 26px}
+.sobre{padding-top:130px;padding-bottom:130px}
+.sobre-grid{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:center}
+.sobre-fig{position:relative;margin:0}
+.sobre-fig .moldura{aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:var(--areia)}
+.sobre-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.sobre-fig .ano{position:absolute;right:-34px;bottom:44px;background:var(--tinta);color:var(--fundo);border-radius:6px;padding:20px 24px;box-shadow:0 18px 40px rgba(35,33,30,.18)}
+.sobre-fig .ano b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1}
+.sobre-fig .ano span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cfc8bd}
+.sobre .titulo{margin:20px 0 28px}
 .sobre p{color:var(--suave);max-width:48ch;margin-bottom:16px}
-.assinatura{font-family:var(--serif);font-size:22px;color:var(--tinta)!important;margin-top:28px}
+.fatos{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--linha)}
+.fato{padding:22px 18px 0 0}
+.fato+.fato{padding-left:18px;border-left:1px solid var(--linha)}
+.fato b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2}
+.fato span{font-size:12.5px;color:var(--suave)}
+
+/* perguntas */
+.faq{background:var(--papel);border-top:1px solid var(--linha);padding-top:120px;padding-bottom:120px}
+.faq .wrap{display:grid;grid-template-columns:4fr 7fr;gap:80px}
+.faq .titulo{margin-top:20px}
+details{border-bottom:1px solid var(--linha)}
+details:first-child{border-top:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-family:var(--serif);font-size:clamp(19px,1.8vw,23px)}
+summary::-webkit-details-marker{display:none}
+summary .mais{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--linha);flex:none;transition:background .3s,border-color .3s}
+summary .mais::before,summary .mais::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--tinta);transform:translate(-50%,-50%);transition:transform .4s var(--ease),background .3s}
+summary .mais::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary .mais{background:var(--tinta);border-color:var(--tinta)}
+details[open] summary .mais::before{background:var(--fundo)}
+details[open] summary .mais::after{transform:translate(-50%,-50%) rotate(0);background:var(--fundo)}
+details .resp{color:var(--suave);max-width:58ch;padding:0 0 28px}
 
 /* contato */
-.contato{background:var(--tinta);color:var(--fundo);text-align:center}
-.contato .wrap{padding-top:120px;padding-bottom:120px}
+.contato{background:var(--tinta);color:var(--fundo);position:relative;overflow:hidden}
+.contato .wrap{padding-top:140px;padding-bottom:130px;text-align:center;position:relative;z-index:1}
 .contato .rotulo{color:#c9b6a6}
-.contato .titulo{font-size:clamp(38px,5.4vw,68px);margin:18px auto 22px;max-width:16ch}
-.contato p{color:#bdb6ab;max-width:44ch;margin:0 auto 44px}
+.contato .titulo{font-size:clamp(44px,7vw,96px);line-height:1;margin:24px auto 26px;max-width:14ch}
+.contato .titulo .tom{color:#c9a98f}
+.contato p{color:#bdb6ab;max-width:42ch;margin:0 auto 48px}
 .contato .acoes{justify-content:center}
-.contato .btn{background:var(--fundo);color:var(--tinta)}
-.contato .btn:hover{background:#fff}
-.contato .link{border-color:#55504a;color:var(--fundo)}
-.contato .link:hover{border-color:var(--fundo)}
+.contato .link{color:var(--fundo)}
+.marca-d-agua{position:absolute;left:50%;bottom:-.22em;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(80px,15vw,220px);line-height:1;letter-spacing:-.04em;color:rgba(247,244,239,.045);white-space:nowrap;pointer-events:none}
 
 footer{background:var(--tinta);color:#8e877c;border-top:1px solid #3a3733}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px;font-size:12.5px;letter-spacing:.02em}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-top:56px;padding-bottom:40px;font-size:13.5px}
+.foot .marca{color:var(--fundo)}
+.foot .monograma{border-color:#6b655c}
+.foot .marca small{color:#8e877c}
+.foot h4{margin:0 0 14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#cfc8bd}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .foot a:hover{color:var(--fundo)}
+.foot-fim{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #3a3733;padding-top:22px;padding-bottom:26px;font-size:12px}
 
 /* whatsapp flutuante */
-.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:52px;height:52px;border-radius:50%;background:var(--tinta);display:flex;align-items:center;justify-content:center;border:1px solid rgba(247,244,239,.28);box-shadow:0 8px 24px rgba(35,33,30,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s,transform .35s var(--ease)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--tinta);border:1px solid rgba(247,244,239,.25);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(35,33,30,.25);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .4s,transform .45s var(--ease)}
 .fab.vis{opacity:1;transform:none;pointer-events:auto}
 .fab svg{width:24px;height:24px;fill:var(--fundo)}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:60;background:rgba(247,244,239,.97);display:flex;align-items:center;justify-content:center;padding:64px 16px 56px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(247,244,239,.97);display:flex;align-items:center;justify-content:center;padding:70px 16px}
 .lb[hidden]{display:none}
-.lb img{max-width:min(980px,100%);max-height:80vh;width:auto;height:auto;border-radius:2px;box-shadow:0 20px 60px rgba(35,33,30,.12)}
-.lb-cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:13px;color:var(--suave)}
-.lb button{position:absolute;background:none;border:1px solid var(--linha);border-radius:999px;color:var(--tinta);font-family:var(--sans);font-size:13px;padding:10px 18px;cursor:pointer;transition:border-color .2s}
-.lb button:hover{border-color:var(--tinta)}
+.lb img{max-width:min(980px,100%);max-height:78vh;width:auto;height:auto;border-radius:4px;box-shadow:0 24px 70px rgba(35,33,30,.16)}
+.lb-cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:13px;color:var(--suave)}
+.lb-cont{position:absolute;top:28px;left:24px;font-size:12px;letter-spacing:.2em;color:var(--suave)}
+.lb button{position:absolute;width:48px;height:48px;background:var(--fundo);border:1px solid var(--linha);border-radius:50%;color:var(--tinta);font-size:16px;cursor:pointer;transition:background .25s,color .25s}
+.lb button:hover{background:var(--tinta);color:var(--fundo)}
 .lb-fechar{top:16px;right:16px}
-.lb-ant{left:16px;top:50%;transform:translateY(-50%)}
-.lb-prox{right:16px;top:50%;transform:translateY(-50%)}
+.lb-ant{left:20px;top:50%;transform:translateY(-50%)}
+.lb-prox{right:20px;top:50%;transform:translateY(-50%)}
 
 /* entrada suave */
-.js .sobe{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .sobe{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .js .sobe.dentro{opacity:1;transform:none}
+.hero-txt>*{animation:entra 1s var(--ease) both}
+.hero-txt>*:nth-child(2){animation-delay:.08s}.hero-txt>*:nth-child(3){animation-delay:.16s}.hero-txt>*:nth-child(4){animation-delay:.24s}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}}
 
+@media (max-width:1060px){
+  .selo{left:-24px;width:112px;height:112px}
+  .sobre-fig .ano{right:16px}
+}
 @media (max-width:960px){
   .wrap{padding:0 24px}
-  .hero{grid-template-columns:1fr;gap:40px;padding-top:40px;padding-bottom:72px}
-  .hero h1{margin:16px 0 20px}
-  .hero p{margin-bottom:30px}
-  .hero-fig{aspect-ratio:4/4.6}
-  .grade{grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:72px}
-  .cab{padding-top:72px;margin-bottom:36px}
-  .servicos{grid-template-columns:1fr;gap:40px;padding-top:80px;padding-bottom:80px}
-  .passos{grid-template-columns:1fr;gap:36px;padding-bottom:80px}
-  .como .cab{padding-top:72px}
-  .sobre{grid-template-columns:1fr;gap:44px;padding-top:80px;padding-bottom:80px}
-  .sobre-fig{max-width:420px}
-  .contato .wrap{padding-top:88px;padding-bottom:88px}
-  .lb-ant,.lb-prox{top:auto;bottom:52px;transform:none}
-  .lb-ant{left:12px}.lb-prox{right:12px}
-  .lb-cap{bottom:104px;padding:0 16px}
-}
-@media (max-width:700px){
   .topo nav a:not(.zap){display:none}
-  .topo-in{height:66px}
-  .lista li{grid-template-columns:1fr;gap:4px}
-  .lista p{text-align:left}
+  .topo-in{height:70px}
+  .hero{padding-top:100px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-txt{padding-bottom:0}
+  .hero h1{margin:18px 0 22px}
+  .hero-fig{justify-self:center;max-width:400px;margin-right:16px}
+  .selo{left:-10px;bottom:30px;width:100px;height:100px}
+  .selo b{font-size:21px}
+  .rolar{display:none}
+  .trabalhos,.como,.faq{padding-top:84px;padding-bottom:84px}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:210px;gap:10px;grid-template-areas:"a a" "a a" "b c" "d d" "e f" "g g"}
+  .insta{padding:26px 24px;min-height:220px}
+  .servicos .wrap{grid-template-columns:1fr;gap:40px;padding-top:84px;padding-bottom:84px}
+  .servicos .lado{position:static}
+  .item{grid-template-columns:34px 1fr 40px;padding:22px 0;row-gap:0}
+  .item:hover{padding-left:0;padding-right:0}
+  .item:hover::before{transform:scaleY(0)}
+  .item p{grid-column:2;grid-row:2;text-align:left}
+  .item .seta{grid-column:3;grid-row:1/3;width:40px;height:40px}
+  .frase{padding-top:96px;padding-bottom:96px}
+  .passos{grid-template-columns:1fr}
+  .passo-topo{margin-bottom:30px}
+  .sobre{padding-top:96px;padding-bottom:96px}
+  .sobre-grid{grid-template-columns:1fr;gap:56px}
+  .sobre-fig{max-width:440px}
+  .faq .wrap{grid-template-columns:1fr;gap:36px}
+  .contato .wrap{padding-top:96px;padding-bottom:110px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+  .lb-ant,.lb-prox{top:auto;bottom:64px;transform:none}
+  .lb-cap{bottom:126px;padding:0 20px}
+}
+@media (max-width:420px){
+  .fatos{grid-template-columns:1fr}
+  .fato+.fato{border-left:0;padding-left:0}
+  .fato{padding:16px 0 0}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
   .js .sobe{opacity:1;transform:none}
 }
 </style>
@@ -178,32 +310,47 @@ footer{background:var(--tinta);color:#8e877c;border-top:1px solid #3a3733}
 
 <header class="topo" id="topo">
   <div class="wrap topo-in">
-    <a class="marca" href="#inicio" aria-label="Gabriela Camargo, início"><b>Gabriela Camargo</b><small>Fotografia</small></a>
+    <a class="marca" href="#inicio" aria-label="Gabriela Camargo, início">
+      <span class="monograma" aria-hidden="true">GC</span>
+      <span class="marca-txt"><b>Gabriela Camargo</b><small>Fotografia</small></span>
+    </a>
     <nav aria-label="Seções da página">
       <a href="#trabalhos">Trabalhos</a>
       <a href="#servicos">O que fotografo</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#sobre">Sobre</a>
-      <a class="zap" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="zap" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.6-5.9c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c2.1.8 2.1.6 2.5.5a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
     </nav>
   </div>
 </header>
 
 <main id="inicio">
-  <section class="wrap hero">
-    <div>
-      <p class="rotulo">Fotografia · Goiânia GO</p>
-      <h1>Casamentos, ensaios <em>e</em> retratos.</h1>
-      <p>Fotografo desde 2016. Cada sessão é combinada com calma antes, para que no dia você só precise estar presente.</p>
-      <div class="acoes">
-        <a class="btn" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
-        <a class="link" href="#trabalhos">Ver trabalhos</a>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="rotulo">Fotografia · Goiânia GO</p>
+        <h1><span>Gabriela</span><span class="recuo">Camargo</span></h1>
+        <p>Casamentos, ensaios e retratos desde 2016. Cada sessão é combinada com calma antes, para que no dia você só precise estar presente.</p>
+        <div class="acoes">
+          <a class="btn" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener">Agendar uma conversa <span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+          <a class="link" href="#trabalhos">Ver trabalhos</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <div class="arco"><img src="/img/gabriela-hero.webp" alt="Gabriela Camargo segurando a câmera, retrato em preto e branco" width="1400" height="2100" fetchpriority="high"></div>
+        <div class="selo" aria-hidden="true">
+          <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#circ">fotografia · desde 2016 · goiânia ·</textPath></text></svg>
+          <b>GC</b>
+        </div>
+      </figure>
+    </div>
+    <div class="wrap"><p class="rolar"><i></i>Role para ver</p></div>
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa-trilho">
+        <span>Casamentos</span><span>Pré-wedding</span><span>Gestantes</span><span>Ensaios</span><span>Retratos</span><span>Formaturas</span><span>Eventos</span>
+        <span>Casamentos</span><span>Pré-wedding</span><span>Gestantes</span><span>Ensaios</span><span>Retratos</span><span>Formaturas</span><span>Eventos</span>
       </div>
     </div>
-    <figure class="hero-fig">
-      <img src="/img/casamento-jardim.webp" alt="Noivos se beijando no jardim iluminado após a cerimônia" width="1000" height="1778" fetchpriority="high">
-      <figcaption>Casamento</figcaption>
-    </figure>
   </section>
 
   <section id="trabalhos" class="trabalhos">
@@ -211,36 +358,49 @@ footer{background:var(--tinta);color:#8e877c;border-top:1px solid #3a3733}
       <div class="cab sobe">
         <div>
           <p class="rotulo">Trabalhos</p>
-          <h2 class="titulo">Uma seleção curta.</h2>
+          <h2 class="titulo">Uma seleção <span class="tom">curta</span>.</h2>
         </div>
-        <p class="apoio">Seis fotos de trabalhos recentes. Toque para ampliar. O restante está no <a class="link" href="https://www.instagram.com/studiocamargophotos/" target="_blank" rel="noopener">Instagram</a>.</p>
+        <p class="apoio">Alguns trabalhos recentes, de casamento a retrato. Toque em uma foto para ampliar.</p>
       </div>
-      <div class="grade" id="galeria">
-        <a class="foto sobe" href="/img/making-of-1.webp"><img src="/img/making-of-1.webp" alt="Noiva de vestido de renda observando os detalhes do próprio vestido no making of" width="1000" height="1500" loading="lazy" decoding="async" style="object-position:50% 25%"><span>Making of</span></a>
-        <a class="foto sobe" href="/img/festa-2.webp"><img src="/img/festa-2.webp" alt="Noivos dançando abraçados na festa, foto em preto e branco" width="1000" height="1329" loading="lazy" decoding="async"><span>Festa</span></a>
-        <a class="foto sobe" href="/img/gestante-1.webp"><img src="/img/gestante-1.webp" alt="Gestante segurando um buquê de flores sobre a barriga" width="1000" height="1250" loading="lazy" decoding="async"><span>Gestante</span></a>
-        <a class="foto sobe" href="/img/pre-wedding-1.webp"><img src="/img/pre-wedding-1.webp" alt="Casal abraçado em rua de casario histórico no ensaio pré-wedding" width="1000" height="1329" loading="lazy" decoding="async"><span>Pré-wedding</span></a>
-        <a class="foto sobe" href="/img/retrato-moda.webp"><img src="/img/retrato-moda.webp" alt="Retrato editorial de mulher de camisa branca em interior sofisticado" width="1000" height="1400" loading="lazy" decoding="async"><span>Retrato</span></a>
-        <a class="foto sobe" href="/img/pre-wedding-3.webp"><img src="/img/pre-wedding-3.webp" alt="Mulher de vestido branco longo caminhando por rua de pedra" width="1000" height="1329" loading="lazy" decoding="async" style="object-position:50% 20%"><span>Ensaio</span></a>
+      <div class="bento" id="galeria">
+        <a class="foto ga sobe" href="/img/making-of-1.webp"><img src="/img/making-of-1.webp" alt="Noiva de vestido de renda observando os detalhes do próprio vestido no making of" width="1000" height="1500" loading="lazy" decoding="async" style="object-position:50% 25%"><span class="tag">Making of</span><span class="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
+        <a class="foto gb sobe" href="/img/festa-2.webp"><img src="/img/festa-2.webp" alt="Noivos dançando abraçados na festa, foto em preto e branco" width="1000" height="1329" loading="lazy" decoding="async"><span class="tag">Festa</span><span class="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
+        <a class="foto gc sobe" href="/img/gestante-1.webp"><img src="/img/gestante-1.webp" alt="Gestante segurando um buquê de flores sobre a barriga" width="1000" height="1250" loading="lazy" decoding="async"><span class="tag">Gestante</span><span class="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
+        <a class="foto gd sobe" href="/img/casamento-beijo.webp"><img src="/img/casamento-beijo.webp" alt="Beijo dos noivos com o buquê de flores brancas em primeiro plano" width="1000" height="833" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="tag">Casamento</span><span class="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
+        <a class="foto ge sobe" href="/img/retrato-moda.webp"><img src="/img/retrato-moda.webp" alt="Retrato editorial de mulher de camisa branca em interior sofisticado" width="1000" height="1400" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="tag">Retrato</span><span class="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
+        <a class="foto gf sobe" href="/img/pre-wedding-1.webp"><img src="/img/pre-wedding-1.webp" alt="Casal abraçado em rua de casario histórico no ensaio pré-wedding" width="1000" height="1329" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="tag">Pré-wedding</span><span class="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
+        <a class="insta sobe" href="https://www.instagram.com/studiocamargophotos/" target="_blank" rel="noopener">
+          <span class="rotulo">Instagram</span>
+          <b>O restante dos trabalhos está no Instagram.</b>
+          <span class="insta-pe">@studiocamargophotos <span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="servicos" class="wrap servicos">
-    <div class="lado sobe">
-      <p class="rotulo">O que fotografo</p>
-      <h2 class="titulo">Do ensaio ao dia inteiro de casamento.</h2>
-      <p>Cada trabalho tem um formato próprio. Me conte o que você está planejando e eu respondo com datas e valores.</p>
-      <a class="btn" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20datas%20e%20valores." target="_blank" rel="noopener">Pedir datas e valores</a>
+  <section id="servicos" class="servicos">
+    <div class="wrap">
+      <div class="lado sobe">
+        <p class="rotulo">O que fotografo</p>
+        <h2 class="titulo">Do ensaio ao dia <span class="tom">inteiro</span> de casamento.</h2>
+        <p>Cada trabalho tem um formato próprio. Escolha o seu e me conte o que você está planejando: eu respondo com datas e valores.</p>
+        <a class="btn" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20datas%20e%20valores." target="_blank" rel="noopener">Pedir datas e valores <span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      </div>
+      <ul class="lista sobe">
+        <li><a class="item" data-espia="/img/casamento-jardim.webp" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20casamento." target="_blank" rel="noopener"><span class="n">01</span><h3>Casamentos</h3><p>Do making of à festa</p><span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="item" data-espia="/img/pre-wedding-3.webp" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20pr%C3%A9-wedding." target="_blank" rel="noopener"><span class="n">02</span><h3>Pré-wedding</h3><p>O casal, antes do dia</p><span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="item" data-espia="/img/gestante-2.webp" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20ensaio%20gestante." target="_blank" rel="noopener"><span class="n">03</span><h3>Gestantes</h3><p>A espera, em ensaio</p><span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="item" data-espia="/img/retrato-estudio.webp" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20ensaio." target="_blank" rel="noopener"><span class="n">04</span><h3>Ensaios e retratos</h3><p>Pessoal e editorial</p><span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="item" data-espia="/img/formatura-1.webp" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20formatura." target="_blank" rel="noopener"><span class="n">05</span><h3>Formaturas</h3><p>Ensaio e cobertura</p><span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="item" data-espia="/img/infantil-1.webp" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20evento." target="_blank" rel="noopener"><span class="n">06</span><h3>Aniversários e batizados</h3><p>Cobertura do evento</p><span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      </ul>
     </div>
-    <ul class="lista sobe">
-      <li><h3>Casamentos</h3><p>Do making of à festa</p></li>
-      <li><h3>Pré-wedding</h3><p>O casal, antes do dia</p></li>
-      <li><h3>Gestantes</h3><p>A espera, em ensaio</p></li>
-      <li><h3>Ensaios e retratos</h3><p>Pessoal e editorial</p></li>
-      <li><h3>Formaturas</h3><p>Ensaio e cobertura</p></li>
-      <li><h3>Aniversários e batizados</h3><p>Cobertura do evento</p></li>
-    </ul>
+  </section>
+
+  <section class="wrap frase sobe" aria-label="Como a Gabriela trabalha">
+    <span class="aspas" aria-hidden="true">“</span>
+    <blockquote>Tudo combinado com calma antes, para que no dia você só precise estar presente.</blockquote>
+    <cite>Gabriela Camargo</cite>
   </section>
 
   <section id="como-funciona" class="como">
@@ -248,19 +408,23 @@ footer{background:var(--tinta);color:#8e877c;border-top:1px solid #3a3733}
       <div class="cab sobe">
         <div>
           <p class="rotulo">Como funciona</p>
-          <h2 class="titulo">Três passos, sem pressa.</h2>
+          <h2 class="titulo">Três passos, <span class="tom">sem pressa</span>.</h2>
         </div>
+        <p class="apoio">Do primeiro contato até as fotos prontas.</p>
       </div>
       <div class="passos">
         <div class="passo sobe">
+          <div class="passo-topo"><span class="num">01</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span></div>
           <h3>Conversa</h3>
           <p>Você conta pelo WhatsApp o que está planejando. Combinamos data, lugar e o formato da sessão.</p>
         </div>
         <div class="passo sobe">
+          <div class="passo-topo"><span class="num">02</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H8l1.5-2h5L16 6h2.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
           <h3>Sessão</h3>
           <p>Tudo acertado antes: horário, roupas e o que não pode faltar. No dia, você só precisa estar presente.</p>
         </div>
         <div class="passo sobe">
+          <div class="passo-topo"><span class="num">03</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></div>
           <h3>Entrega</h3>
           <p>As fotos escolhidas são tratadas e entregues por link online, em alta resolução.</p>
         </div>
@@ -269,80 +433,162 @@ footer{background:var(--tinta);color:#8e877c;border-top:1px solid #3a3733}
   </section>
 
   <section id="sobre" class="wrap sobre">
-    <figure class="sobre-fig sobe">
-      <img src="/img/gabriela-hero.webp" alt="Gabriela Camargo segurando a câmera, retrato em preto e branco" width="1400" height="2100" loading="lazy" decoding="async">
-    </figure>
-    <div class="sobe">
-      <p class="rotulo">Sobre</p>
-      <h2 class="titulo">Quem fotografa</h2>
-      <p>Sou a Gabriela, fotógrafa em Goiânia GO. Fotografo desde 2016: a fotografia sempre foi uma paixão, e virou profissão.</p>
-      <p>De lá pra cá vieram casamentos, ensaios de gestante, formaturas e retratos. Os trabalhos que você viu aqui em cima são alguns deles.</p>
-      <p class="assinatura">Gabriela Camargo</p>
+    <div class="sobre-grid">
+      <figure class="sobre-fig sobe">
+        <div class="moldura"><img src="/img/gabriela-sobre.webp" alt="Gabriela Camargo de blazer cinza, retrato em escadaria" width="900" height="1350" loading="lazy" decoding="async"></div>
+        <div class="ano"><b>2016</b><span>Desde</span></div>
+      </figure>
+      <div class="sobe">
+        <p class="rotulo">Sobre</p>
+        <h2 class="titulo">Oi, eu sou a <span class="tom">Gabriela</span>.</h2>
+        <p>Sou fotógrafa em Goiânia GO e fotografo desde 2016: a fotografia sempre foi uma paixão, e virou profissão.</p>
+        <p>De lá pra cá vieram casamentos, ensaios de gestante, formaturas e retratos. Alguns deles estão aqui em cima.</p>
+        <div class="fatos">
+          <div class="fato"><b>Goiânia</b><span>Onde fica a base</span></div>
+          <div class="fato"><b>Sob medida</b><span>Um formato por trabalho</span></div>
+          <div class="fato"><b>Online</b><span>Entrega por link</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sobe">
+        <p class="rotulo">Perguntas</p>
+        <h2 class="titulo" id="faq-h">Antes de <span class="tom">chamar</span>.</h2>
+      </div>
+      <div class="sobe">
+        <details>
+          <summary>Como faço para saber o valor?<span class="mais" aria-hidden="true"></span></summary>
+          <p class="resp">Pelo WhatsApp. Cada trabalho tem um formato próprio, então você conta o que está planejando e eu respondo com datas e valores para o seu caso.</p>
+        </details>
+        <details>
+          <summary>Como recebo as fotos?<span class="mais" aria-hidden="true"></span></summary>
+          <p class="resp">As fotos escolhidas são tratadas e entregues por link online, em alta resolução.</p>
+        </details>
+        <details>
+          <summary>Fotografa outros eventos além de casamento?<span class="mais" aria-hidden="true"></span></summary>
+          <p class="resp">Sim: formatura, aniversário, batizado e outras coberturas. Me conte o que você está planejando.</p>
+        </details>
+        <details>
+          <summary>O que precisa ser combinado antes da sessão?<span class="mais" aria-hidden="true"></span></summary>
+          <p class="resp">Data, lugar, horário, roupas e o que não pode faltar. A ideia é chegar no dia com tudo acertado.</p>
+        </details>
+      </div>
     </div>
   </section>
 
   <section id="contato" class="contato">
     <div class="wrap sobe">
       <p class="rotulo">Contato</p>
-      <h2 class="titulo">Vamos conversar sobre o seu momento?</h2>
+      <h2 class="titulo">Vamos conversar sobre o seu <span class="tom">momento</span>?</h2>
       <p>Chame no WhatsApp, conte o que você está planejando e eu respondo com datas e valores.</p>
       <div class="acoes">
-        <a class="btn" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn claro" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp <span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
         <a class="link" href="https://www.instagram.com/studiocamargophotos/" target="_blank" rel="noopener">@studiocamargophotos</a>
       </div>
     </div>
+    <span class="marca-d-agua" aria-hidden="true">Gabriela Camargo</span>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
+    <div>
+      <span class="marca"><span class="monograma" aria-hidden="true">GC</span><span class="marca-txt"><b>Gabriela Camargo</b><small>Fotografia · Goiânia GO</small></span></span>
+    </div>
+    <div>
+      <h4>Navegar</h4>
+      <ul><li><a href="#trabalhos">Trabalhos</a></li><li><a href="#servicos">O que fotografo</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#sobre">Sobre</a></li></ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul><li><a href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/studiocamargophotos/" target="_blank" rel="noopener">Instagram</a></li><li><a href="/links">Links</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-fim">
     <span>Gabriela Camargo · Fotografia · Goiânia GO</span>
     <a href="https://somoskyber.com.br" target="_blank" rel="noopener">Desenvolvido por Kyber Tech</a>
   </div>
 </footer>
 
 <a class="fab" id="fab" href="https://wa.me/5562981321992?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." target="_blank" rel="noopener" aria-label="Conversar com a Gabriela no WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413Z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.6-5.9c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c2.1.8 2.1.6 2.5.5a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
 </a>
 
+<div class="espia" id="espia" aria-hidden="true"><img alt="" id="espia-img"></div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <span class="lb-cont" id="lb-cont"></span>
   <img id="lb-img" src="" alt="">
   <p class="lb-cap" id="lb-cap"></p>
-  <button type="button" class="lb-fechar" id="lb-fechar">Fechar</button>
+  <button type="button" class="lb-fechar" id="lb-fechar" aria-label="Fechar">✕</button>
   <button type="button" class="lb-ant" id="lb-ant" aria-label="Foto anterior">←</button>
   <button type="button" class="lb-prox" id="lb-prox" aria-label="Próxima foto">→</button>
 </div>
 
 <script>
 (function(){
-  // topo com linha depois de rolar e botão flutuante só depois do hero
-  var topo=document.getElementById('topo'),fab=document.getElementById('fab');
+  // topo: fundo ao rolar, some ao descer e volta ao subir; botão flutuante depois do hero
+  var topo=document.getElementById('topo'),fab=document.getElementById('fab'),ultimo=0;
   function rolagem(){
     var y=window.scrollY;
-    topo.classList.toggle('rolou',y>8);
-    fab.classList.toggle('vis',y>window.innerHeight*.7);
+    topo.classList.toggle('rolou',y>10);
+    topo.classList.toggle('some',y>ultimo&&y>500);
+    fab.classList.toggle('vis',y>window.innerHeight*.8);
+    ultimo=y;
   }
   window.addEventListener('scroll',rolagem,{passive:true});rolagem();
+
+  // link ativo no menu
+  var navs=document.querySelectorAll('.topo nav a[href^="#"]');
+  if('IntersectionObserver' in window){
+    var secs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        navs.forEach(function(a){a.classList.toggle('ativo',a.getAttribute('href')==='#'+e.target.id);});
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    navs.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)secs.observe(s);});
+  }
 
   // entrada suave dos blocos
   var sobe=document.querySelectorAll('.sobe');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('dentro');io.unobserve(e.target);}});
-    },{rootMargin:'0px 0px -8% 0px'});
+    },{rootMargin:'0px 0px -6% 0px'});
     sobe.forEach(function(el){io.observe(el);});
   }else{sobe.forEach(function(el){el.classList.add('dentro');});}
 
+  // espiada: foto que acompanha o cursor na lista de serviços (só com mouse)
+  var espia=document.getElementById('espia'),eimg=document.getElementById('espia-img');
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var x=0,y=0,cx=0,cy=0,raf=null;
+    function anda(){
+      cx+=(x-cx)*.18;cy+=(y-cy)*.18;
+      espia.style.transform='translate('+(cx+28)+'px,'+(cy-140)+'px)';
+      raf=Math.abs(x-cx)+Math.abs(y-cy)>.5?requestAnimationFrame(anda):null;
+    }
+    document.querySelectorAll('.item[data-espia]').forEach(function(it){
+      it.addEventListener('mouseenter',function(e){eimg.src=it.getAttribute('data-espia');x=cx=e.clientX;y=cy=e.clientY;espia.style.transform='translate('+(cx+28)+'px,'+(cy-140)+'px)';espia.classList.add('vis');});
+      it.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(anda);});
+      it.addEventListener('mouseleave',function(){espia.classList.remove('vis');});
+    });
+  }
+
   // lightbox da galeria
   var itens=Array.prototype.slice.call(document.querySelectorAll('#galeria .foto'));
-  if(!itens.length)return;
-  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),cont=document.getElementById('lb-cont'),
       btnF=document.getElementById('lb-fechar'),btnA=document.getElementById('lb-ant'),btnP=document.getElementById('lb-prox'),
       atual=0,origem=null;
+  function dois(n){return (n<10?'0':'')+n;}
   function mostra(i){
     atual=(i+itens.length)%itens.length;
     var t=itens[atual].querySelector('img');
     img.src=itens[atual].getAttribute('href');img.alt=t.alt;cap.textContent=t.alt;
+    cont.textContent=dois(atual+1)+' / '+dois(itens.length);
   }
   function abre(i,el){origem=el;mostra(i);lb.hidden=false;document.documentElement.style.overflow='hidden';btnF.focus();}
   function fecha(){lb.hidden=true;img.src='';document.documentElement.style.overflow='';if(origem)origem.focus();}
